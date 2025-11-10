@@ -1,0 +1,3 @@
+This file exists to force Railway deployment.
+Timestamp: 2025-10-05 12:48:00
+Deployment trigger: Full backend with API endpoints

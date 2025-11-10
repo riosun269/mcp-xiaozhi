@@ -1,0 +1,27 @@
+{
+  "dxt_version": "0.1",
+  "name": "dxt pack",
+  "display_name": "Xiaozhi",
+  "version": "1.0.0",
+  "description": "MCPHub enhanced with Xiaozhi AI platform integration - 为小智AI平台优化的MCP工具桥接系统",
+  "author": {
+    "name": "Phuong"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "Xiaozhi"
+    }
+  ],
+  "license": "ISC"
+}

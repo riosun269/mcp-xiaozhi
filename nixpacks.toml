@@ -1,0 +1,31 @@
+[phases.setup]
+nixPkgs = ["nodejs_22", "python312", "curl", "gcc", "git", "openssl", "pkg-config"]
+nixLibs = ["zlib", "stdenv.cc.cc.lib", "openssl"]
+
+[phases.install]
+cmds = [
+  # Install uv globally
+  "curl -LsSf https://astral.sh/uv/install.sh | sh",
+  # Create symlink to make uvx available globally
+  "mkdir -p /usr/local/bin",
+  "ln -sf $HOME/.cargo/bin/uv /usr/local/bin/uv || true",
+  "ln -sf $HOME/.cargo/bin/uvx /usr/local/bin/uvx || true",
+  # Verify installation
+  "$HOME/.cargo/bin/uv --version",
+  "$HOME/.cargo/bin/uvx --version",
+  # Test that uvx can run (this will help debug issues)
+  "echo 'Testing uvx installation...'",
+  "which uvx || echo 'uvx not in PATH'",
+  "ls -la $HOME/.cargo/bin/ || echo 'cargo bin not found'",
+  # Install npm dependencies
+  "npm install"
+]
+
+[phases.build]
+cmds = [
+  "npm run backend:build",
+  "npm run frontend:build"
+]
+
+[start]
+cmd = "bash start.sh"
