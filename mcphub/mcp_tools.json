@@ -1,0 +1,20 @@
+{
+  "servers": [
+    {
+      "name": "time",
+      "type": "builtin",
+      "enabled": true
+    },
+    {
+      "name": "http",
+      "type": "builtin",
+      "enabled": true
+    },
+    {
+      "name": "filesystem",
+      "type": "builtin",
+      "enabled": true,
+      "config": { "allowPaths": ["/data/shared"] }
+    }
+  ]
+}
